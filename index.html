@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1541 Pastries and Coffee — College Station</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Coffee, pastries, desserts, croissants, much more in a relaxed and family friendly atmosphere in Aggieland.">
+<style>
+@font-face {
+  font-family: "Fraunces";
+  src: url("fonts/Fraunces-VariableFont_SOFT,WONK,opsz,wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("fonts/Fraunces-Italic-VariableFont_SOFT,WONK,opsz,wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Karla";
+  src: url("fonts/Karla-VariableFont_wght.ttf") format("truetype");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Karla";
+  src: url("fonts/Karla-Italic-VariableFont_wght.ttf") format("truetype");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --foam: #FBF6F0;
+  --foam-deep: #F3EBE3;
+  --blush: #F4D6D4;
+  --blush-deep: #E8B7B4;
+  --espresso: #3C241C;
+  --cocoa: #5C4036;
+  --pistachio: #E8D9A8;
+  --pistachio-soft: #F3EBD0;
+  --pistachio-ink: #3C241C;
+  --rose: #1E2A7A;
+  --rose-soft: #7A3E48;
+  --white: #FFFFFF;
+  --tape: rgba(232, 183, 180, 0.92);
+  --line: rgba(60, 36, 28, 0.14);
+  --shadow: 0 14px 30px rgba(60, 36, 28, 0.12);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--foam);
+  color: var(--espresso);
+  font-family: "Karla", sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--rose); }
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--rose);
+  outline-offset: 3px;
+}
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--espresso);
+  color: var(--foam);
+  padding: 8px 12px;
+  z-index: 20;
+}
+.skip:focus { left: 8px; }
+
+h1, h2, h3, .display {
+  font-family: "Fraunces", serif;
+  font-weight: 560;
+  font-variation-settings: "SOFT" 80, "WONK" 0, "opsz" 72;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  margin: 0;
+}
+h1 { font-size: 46px; }
+h2 { font-size: 34px; }
+h3 { font-size: 24px; }
+
+.wrap {
+  width: min(1160px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+/* Header */
+.site-header {
+  background: var(--foam);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+}
+.logo-link { display: flex; align-items: center; text-decoration: none; }
+.logo-link img { width: 148px; height: auto; }
+.nav { display: none; gap: 22px; }
+.nav a {
+  color: var(--espresso);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 16px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 16px;
+  border: 2px solid transparent;
+}
+.btn-call { background: var(--rose); color: var(--white); }
+.btn-ghost {
+  background: transparent;
+  color: var(--espresso);
+  border-color: var(--espresso);
+}
+.header-call { padding-inline: 14px; white-space: nowrap; }
+
+/* Hero */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 28px 0 36px;
+  background:
+    radial-gradient(circle at 92% 8%, rgba(213, 226, 196, 0.9) 0 120px, transparent 121px),
+    radial-gradient(circle at -8% 78%, rgba(244, 214, 212, 0.95) 0 150px, transparent 151px),
+    var(--foam);
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--pistachio);
+  color: var(--pistachio-ink);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.hero h1 { margin-top: 14px; }
+.hero h1 span {
+  display: block;
+  font-style: italic;
+  font-weight: 500;
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 72;
+}
+.lede {
+  margin: 14px 0 0;
+  font-size: 18px;
+  color: var(--cocoa);
+  max-width: 36em;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.scrap {
+  position: relative;
+  height: 390px;
+  margin: 28px 8px 8px;
+}
+.polaroid {
+  position: absolute;
+  background: var(--white);
+  padding: 8px;
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+}
+.polaroid {
+  display: flex;
+  flex-direction: column;
+}
+.polaroid img {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  object-fit: cover;
+  border-radius: 3px;
+}
+.polaroid figcaption {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 6px;
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--cocoa);
+  text-align: center;
+}
+.tape {
+  position: absolute;
+  width: 72px;
+  height: 22px;
+  background: var(--tape);
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-4deg);
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(60,36,28,0.08);
+}
+.p1 { width: 58%; height: 280px; left: 0; top: 28px; transform: rotate(-7deg); z-index: 1; }
+.p2 { width: 54%; height: 250px; right: 0; top: 0; transform: rotate(6deg); z-index: 2; }
+.p3 { width: 46%; height: 200px; left: 42%; top: 188px; transform: rotate(3deg); z-index: 3; }
+
+/* Hours card */
+.hours-card {
+  background: var(--white);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  padding: 20px 18px 16px;
+  margin-top: 8px;
+  border: 1px solid rgba(60,36,28,0.06);
+  position: relative;
+}
+.hours-card::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1.5px dashed rgba(122, 62, 72, 0.28);
+  border-radius: 22px;
+  pointer-events: none;
+}
+.hours-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.hours-head h2 { font-size: 28px; }
+.closed-pill {
+  background: var(--blush);
+  color: var(--espresso);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.hours-table { width: 100%; border-collapse: collapse; }
+.hours-table th, .hours-table td {
+  text-align: left;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 500;
+}
+.hours-table td:last-child, .hours-table th:last-child { text-align: right; }
+.hours-table tr:last-child th, .hours-table tr:last-child td { border-bottom: 0; }
+.hours-table .is-closed td { color: var(--rose); font-weight: 700; }
+.hours-note {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--cocoa);
+}
+.hours-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.hours-actions .btn { flex: 1 1 140px; }
+
+/* Week notes */
+.week {
+  padding: 18px 0 8px;
+}
+.week-grid {
+  display: grid;
+  gap: 12px;
+}
+.note {
+  border-radius: 24px;
+  padding: 18px 18px 16px;
+  position: relative;
+}
+.note h3 { font-size: 24px; margin-bottom: 6px; }
+.note p { margin: 0; color: var(--cocoa); }
+.note .when {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 0 4px;
+}
+.note-mon { background: var(--blush); }
+.note-wed { background: var(--pistachio-soft); }
+.note-thu { background: var(--foam-deep); border: 1px solid var(--line); }
+
+/* Menu */
+.menu { padding: 48px 0 20px; }
+.section-kicker {
+  color: var(--rose);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 13px;
+  margin: 0 0 8px;
+}
+.section-intro { color: var(--cocoa); margin: 10px 0 0; max-width: 42em; }
+.menu-layout { display: grid; gap: 18px; margin-top: 22px; }
+.menu-card {
+  background: var(--white);
+  border-radius: 28px;
+  padding: 22px 18px 10px;
+  box-shadow: 0 8px 22px rgba(60, 36, 28, 0.06);
+}
+.menu-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--blush-deep);
+  flex: none;
+}
+.dot.pist { background: #8EAA78; }
+.item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  padding: 12px 0;
+  border-top: 1px dashed var(--line);
+}
+.item:first-of-type { border-top: 0; }
+.item-name {
+  font-weight: 700;
+  font-size: 17px;
+}
+.item-price {
+  font-family: "Fraunces", serif;
+  font-weight: 600;
+  font-variation-settings: "SOFT" 60, "opsz" 36;
+  font-size: 18px;
+  white-space: nowrap;
+}
+.item-desc {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--cocoa);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.tag {
+  display: inline-block;
+  margin-left: 6px;
+  background: var(--pistachio);
+  color: var(--pistachio-ink);
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+.price-table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; }
+.price-table th, .price-table td {
+  padding: 8px 6px;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+.price-table th:first-child, .price-table td:first-child { text-align: left; }
+.price-table thead th { color: var(--cocoa); font-size: 13px; font-weight: 700; }
+.source-note {
+  margin: 4px 0 14px;
+  font-size: 14px;
+  color: var(--cocoa);
+  background: var(--foam-deep);
+  border-radius: 16px;
+  padding: 10px 12px;
+}
+.placeholder {
+  display: inline-block;
+  border: 1.5px dashed var(--rose);
+  color: var(--rose);
+  border-radius: 8px;
+  padding: 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* Story */
+.story {
+  margin-top: 36px;
+  background: var(--espresso);
+  color: var(--foam);
+  padding: 48px 0;
+  border-radius: 36px 36px 0 0;
+}
+.story a { color: var(--blush); }
+.story .section-kicker { color: var(--blush-deep); }
+.story-grid { display: grid; gap: 22px; }
+.story p { color: #F6EBE3; }
+.story blockquote {
+  margin: 0;
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  font-weight: 480;
+  font-variation-settings: "SOFT" 90, "WONK" 1, "opsz" 60;
+  font-size: 26px;
+  line-height: 1.25;
+  color: var(--foam);
+}
+.story-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.story-photos figure {
+  margin: 0;
+  background: #fff;
+  padding: 7px;
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+.story-photos img { width: 100%; height: 180px; object-fit: cover; }
+.story-photos figcaption {
+  position: absolute;
+  left: 6px; right: 6px; bottom: 4px;
+  text-align: center;
+  color: var(--cocoa);
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  font-size: 13px;
+}
+.story-photos figure:first-child { transform: rotate(-3deg); }
+.story-photos figure:last-child { transform: rotate(3deg); margin-top: 12px; }
+
+.cater {
+  background: var(--blush);
+  padding: 28px 0;
+}
+.cater-inner {
+  display: grid;
+  gap: 12px;
+}
+.cater p { margin: 0; color: var(--espresso); }
+
+/* Visit */
+.visit { padding: 48px 0 36px; }
+.visit-grid { display: grid; gap: 18px; margin-top: 18px; }
+.visit-card {
+  background: var(--white);
+  border-radius: 28px;
+  padding: 22px 18px;
+  box-shadow: 0 8px 22px rgba(60, 36, 28, 0.06);
+}
+.visit-card h3 { margin-bottom: 8px; }
+.visit-card p { margin: 0 0 8px; }
+.phone-big {
+  font-family: "Fraunces", serif;
+  font-size: 32px;
+  font-variation-settings: "SOFT" 70, "opsz" 48;
+  color: var(--espresso);
+  text-decoration: none;
+  font-weight: 600;
+}
+.map-frame {
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  background: var(--pistachio-soft);
+}
+.map-frame iframe { display: block; width: 100%; height: 320px; border: 0; }
+@media (min-width: 860px) { .map-frame, .map-frame iframe { height: 100%; min-height: 360px; } }
+.map-caption {
+  margin: 8px 2px 0;
+  font-size: 13px;
+  color: var(--cocoa);
+}
+
+footer {
+  background: var(--espresso);
+  color: var(--foam);
+  padding: 28px 0 36px;
+}
+.footer-inner {
+  display: grid;
+  gap: 12px;
+}
+footer a { color: var(--blush); }
+.footer-logo {
+  width: 160px;
+  background: var(--foam);
+  border-radius: 16px;
+  padding: 8px;
+}
+.socials { display: flex; flex-wrap: wrap; gap: 12px; }
+.fine { font-size: 14px; color: #F0DDD4; margin: 0; }
+
+@media (min-width: 860px) {
+  body { font-size: 18px; }
+  h1 { font-size: 72px; }
+  h2 { font-size: 48px; }
+  h3 { font-size: 28px; }
+  .nav { display: flex; }
+  .logo-link img { width: 188px; }
+  .hero { padding: 48px 0 56px; }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 36px;
+    align-items: center;
+  }
+  .scrap { height: 560px; margin: 0; }
+  .p1 { width: 62%; height: 400px; left: 0; top: 40px; }
+  .p2 { width: 56%; height: 340px; right: 0; top: 0; }
+  .p3 { width: 48%; height: 270px; left: 40%; top: 280px; }
+  .hours-card { margin-top: 28px; padding: 24px 26px 20px; }
+  .hours-head h2 { font-size: 36px; }
+  .week-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .menu-layout { grid-template-columns: 1.15fr 0.85fr; align-items: start; gap: 22px; }
+  .menu-card { padding: 26px 24px 12px; }
+  .story-grid { grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
+  .story blockquote { font-size: 36px; }
+  .story-photos img { height: 260px; }
+  .cater-inner { grid-template-columns: 1fr auto; align-items: center; }
+  .visit-grid { grid-template-columns: 0.9fr 1.1fr; align-items: stretch; }
+  .footer-inner { grid-template-columns: auto 1fr auto; align-items: center; }
+}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"1541 Pastries and Coffee","url":"https://brazos-web-co.github.io/1541-pastries-coffee/","telephone":"+1-979-703-1878","address":{"@type":"PostalAddress","streetAddress":"1808 Brothers Blvd. Suite H","addressLocality":"College Station","addressRegion":"TX","postalCode":"77845","addressCountry":"US"},"foundingDate":"2011"}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo-link" href="#top" aria-label="1541 Pastries and Coffee, home">
+      <img src="assets/logo-wordmark.png" alt="1541 Pastries &amp; Coffee logo">
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#hours">Hours</a>
+      <a href="#menu">Menu</a>
+      <a href="#story">Our story</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="btn btn-call header-call" href="tel:+19797031878">Call 979-703-1878</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Est. 2011 · College Station</p>
+        <h1>1541 <span>Pastries and Coffee</span></h1>
+        <p class="lede">Coffee, pastries, desserts, croissants, much more in a relaxed and family friendly atmosphere in Aggieland.</p>
+        <div class="hero-actions">
+          <a class="btn btn-call" href="tel:+19797031878">Call to order</a>
+          <a class="btn btn-ghost" href="#hours">See hours</a>
+        </div>
+
+        <div class="hours-card" id="hours">
+          <div class="hours-head">
+            <h2>Hours</h2>
+            <span class="closed-pill">Closed Mondays</span>
+          </div>
+          <table class="hours-table">
+            <caption class="skip">Weekly hours</caption>
+            <tbody>
+              <tr class="is-closed"><th scope="row">Monday</th><td>Closed</td></tr>
+              <tr><th scope="row">Tuesday – Friday</th><td>7:30 AM – 6:00 PM</td></tr>
+              <tr><th scope="row">Saturday – Sunday</th><td>8:30 AM – 3:00 PM</td></tr>
+            </tbody>
+          </table>
+          <p class="hours-note">Closed Mondays. Please call to confirm holiday hours.</p>
+          <div class="hours-actions">
+            <a class="btn btn-call" href="tel:+19797031878">Tap to call</a>
+            <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=1808+Brothers+Blvd+Suite+H%2C+College+Station%2C+TX+77845">Directions</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="scrap" aria-label="Photos from 1541 Pastries and Coffee">
+        <figure class="polaroid p1">
+          <span class="tape" aria-hidden="true"></span>
+          <img src="assets/cinnamon-rolls.jpg" alt="Iced cinnamon rolls from the cafe gallery">
+        </figure>
+        <figure class="polaroid p2">
+          <span class="tape" aria-hidden="true"></span>
+          <img src="assets/breakfast-croissant.jpg" alt="Breakfast croissant sandwiches with egg, cheese, and bacon">
+        </figure>
+        <figure class="polaroid p3">
+          <span class="tape" aria-hidden="true"></span>
+          <img src="assets/latte-fox.jpg" alt="Latte with fox-shaped foam art">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="week" aria-labelledby="week-title">
+    <div class="wrap">
+      <p class="section-kicker">From their events page</p>
+      <h2 id="week-title">This week at the counter</h2>
+      <div class="week-grid" style="margin-top:18px">
+        <article class="note note-mon">
+          <p class="when">Monday</p>
+          <h3>Closed</h3>
+          <p>Their events page says “CLOSED!!!” on Monday.</p>
+        </article>
+        <article class="note note-wed">
+          <p class="when">Wednesday · 11:00 AM – 6:00 PM</p>
+          <h3>Macaron day</h3>
+          <p>Every Wednesday a different flavor, all made from scratch in house.</p>
+        </article>
+        <article class="note note-thu">
+          <p class="when">Thursday · All day</p>
+          <h3>Churro Thursday</h3>
+          <p>Home made churros. Their note says they are gluten free, and absorb less oil than regular flour.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <p class="section-kicker">Pastries and drinks</p>
+      <h2>Menu</h2>
+      <p class="section-intro">Pastries, desserts, and coffee. For to-go orders, call 979-703-1878.</p>
+
+      <div class="menu-layout">
+        <div class="menu-card">
+          <h3><span class="dot" aria-hidden="true"></span> Coffee &amp; breakfast</h3>
+          <div class="item">
+            <div class="item-name">Breakfast croissant</div>
+            <div class="item-price">$7.75</div>
+            <p class="item-desc">Eggs, chives, tomato, bacon, sausage or veggie optional, and our special home made aioli.</p>
+          </div>
+          <div class="item">
+            <div class="item-name">Cinnamon rolls</div>
+            <div class="item-price">$3.35</div>
+            <p class="item-desc">Baked daily, delicious home made cinnamon rolls without nuts. Also available gluten free, Saturday and Sunday only.</p>
+          </div>
+          <div class="item">
+            <div class="item-name">Poblano turnover</div>
+            <div class="item-price">$3.60</div>
+            <p class="item-desc">Poblano pepper saute with onion, tomato, sour cream and baked with cheese on puff pastry.</p>
+          </div>
+          <div class="item">
+            <div class="item-name">Ham and cheese turnover</div>
+            <div class="item-price">$3.60</div>
+            <p class="item-desc">Puff pastry filled with ham and cheddar cheese.</p>
+          </div>
+          <div class="item">
+            <div class="item-name">Seasonal fruit turnovers</div>
+            <div class="item-price">$3.60</div>
+            <p class="item-desc">Puff pastry filled with our home made fruit filling. Varies from raspberry, grilled apple, or pineapple.</p>
+          </div>
+          <div class="item">
+            <div class="item-name">Blueberry muffins</div>
+            <div class="item-price">$2.75</div>
+            <p class="item-desc">Fresh blueberry muffins.</p>
+          </div>
+          <div class="item">
+            <div class="item-name">Morning Glory muffins</div>
+            <div class="item-price">$2.95</div>
+            <p class="item-desc">Healthy satisfying muffin with apple, carrot, cinnamon, coconut and raisins. Great compliment for your coffee.</p>
+          </div>
+          <div class="item">
+            <div class="item-name">Cookies (bag of 3)</div>
+            <div class="item-price">$2.25</div>
+            <p class="item-desc">Ranger, spritz, pecan shortbread, or espresso-chocolate cookies.</p>
+          </div>
+
+          <h3 style="margin-top:18px"><span class="dot" aria-hidden="true"></span> Desserts</h3>
+          <div class="item">
+            <div class="item-name">Cheesecake</div>
+            <div class="item-price">$3.99</div>
+            <p class="item-desc">One slice of our famous New York style cheesecake made with our own secret crust.</p>
+          </div>
+          <div class="item">
+            <div class="item-name">Dulce de leche ice cream</div>
+            <div class="item-price">$5.00</div>
+            <p class="item-desc">Served with churros also made in house.</p>
+          </div>
+          <div class="item">
+            <div class="item-name">Tiramisu</div>
+            <div class="item-price">$4.99</div>
+            <p class="item-desc">Famous Italian dessert made with real Italian ingredients and of course, made with Italian coffee.</p>
+          </div>
+          <div class="item">
+            <div class="item-name">French macarons</div>
+            <div class="item-price">$2.50 ea</div>
+            <p class="item-desc">The famous french cookie sandwich made with almond flour, filled with our own home made fillings, made from scratch.</p>
+          </div>
+          <div class="item">
+            <div class="item-name">Chocolate cake <span class="tag">Gluten free</span></div>
+            <div class="item-price">$4.60</div>
+            <p class="item-desc">Chocolate ganache, gluten free cake.</p>
+          </div>
+          <div class="item">
+            <div class="item-name">Churros (Thursday only)</div>
+            <div class="item-price">$3.99</div>
+            <p class="item-desc">Mexican style pastry covered with sugar and cinnamon. Gluten free friendly.</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="menu-card">
+            <h3><span class="dot pist" aria-hidden="true"></span> Regular coffee</h3>
+            <p class="item-desc" style="margin-bottom:8px">Organic Honduran Coffee medium dark roast.</p>
+            <table class="price-table">
+              <thead>
+                <tr><th scope="col">Size</th><th scope="col">Price</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">12 oz</th><td>$1.80</td></tr>
+                <tr><th scope="row">16 oz</th><td>$2.05</td></tr>
+                <tr><th scope="row">20 oz</th><td>$2.25</td></tr>
+                <tr><th scope="row">16 oz iced</th><td>$2.30</td></tr>
+                <tr><th scope="row">20 oz iced</th><td>$2.71</td></tr>
+              </tbody>
+            </table>
+            <p class="source-note">From the menu page on 1541coffee.com.</p>
+
+            <h3><span class="dot pist" aria-hidden="true"></span> Latte or cappuccino</h3>
+            <p class="item-desc">Espresso with frothed milk.</p>
+            <p class="source-note">Size prices below are from a photo of the menu board.</p>
+            <table class="price-table">
+              <thead>
+                <tr><th scope="col">Drink</th><th scope="col">12 oz</th><th scope="col">16 oz</th><th scope="col">20 oz</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Latte</th><td>$3.85</td><td>$4.25</td><td>$4.75</td></tr>
+                <tr><th scope="row">Cappuccino</th><td>$3.85</td><td>$4.25</td><td>$4.75</td></tr>
+                <tr><th scope="row">Flat white</th><td>$4.84</td><td>$5.24</td><td>$6.21</td></tr>
+                <tr><th scope="row">Iced latte</th><td>—</td><td>$4.60</td><td>$5.14</td></tr>
+                <tr><th scope="row">Americano</th><td>—</td><td>$4.60</td><td>$5.14</td></tr>
+              </tbody>
+            </table>
+            <p class="source-note">From a photo of the menu board, 2023. Latte breve +$0.50. Please confirm current prices.</p>
+          </div>
+
+          <div class="menu-card" style="margin-top:18px">
+            <h3><span class="dot" aria-hidden="true"></span> Wine and beer</h3>
+            <p class="item-desc">Their site describes coffee, pastries, wine, and beer, and the About page mentions “the best wines from around the world, and the best local beer.” No wine or beer list or prices are published.</p>
+            <p style="margin:8px 0 14px"><span class="placeholder">PLACEHOLDER</span> Wine and beer list and prices.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="story">
+    <div class="wrap story-grid">
+      <div>
+        <p class="section-kicker">Our story</p>
+        <blockquote>Coffee, pastries, desserts, croissants, much more in a relaxed and family friendly atmosphere in Aggieland.</blockquote>
+        <p>Anel graduated from Le Cordon Bleu Austin Texas. Worked at several french restaurants like Aquarelle and Capitol Brasserie, as well as Whole Foods Austin before moving back to College Station where also worked at The Republic Steak house as a pastry Chef, before joining forces with her husband -Sam- to open 1541 Pastries and Coffee in 2011.</p>
+        <p>We refuse to compromise on quality in our restaurant. That's why we use the best ingredients and select the best wines from around the world, and the best local beer and make sure you are transported to other cultures and taste flavors before hidden to your palate.</p>
+      </div>
+      <div class="story-photos">
+        <figure>
+          <span class="tape" aria-hidden="true"></span>
+          <img src="assets/chef.jpg" alt="Chef in a black coat and white headband, from the cafe gallery">
+        </figure>
+        <figure>
+          <span class="tape" aria-hidden="true"></span>
+          <img src="assets/macarons.jpg" alt="Macaron shells with filling, from the cafe gallery">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cater">
+    <div class="wrap cater-inner">
+      <div>
+        <p class="section-kicker">Special events and catering</p>
+        <h2>We cater private events too.</h2>
+        <p>Coffee, pastries and special orders. Give us a call!</p>
+      </div>
+      <a class="btn btn-call" href="tel:+19797031878">Call 979-703-1878</a>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <p class="section-kicker">Find us</p>
+      <h2>Visit</h2>
+      <div class="visit-grid">
+        <div class="visit-card">
+          <h3>1541 Pastries and Coffee</h3>
+          <p>1808 Brothers Blvd. Suite H<br>College Station, TX 77845</p>
+          <p><a class="phone-big" href="tel:+19797031878">979-703-1878</a></p>
+          <p>Tuesday – Friday, 7:30 AM – 6:00 PM<br>Saturday – Sunday, 8:30 AM – 3:00 PM<br>Monday, closed</p>
+          <div class="hours-actions">
+            <a class="btn btn-call" href="tel:+19797031878">Tap to call</a>
+            <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=1808+Brothers+Blvd+Suite+H%2C+College+Station%2C+TX+77845">Get directions</a>
+          </div>
+        </div>
+        <div>
+          <div class="map-frame">
+            <iframe title="Map of 1541 Pastries and Coffee, College Station" src="https://maps.google.com/maps?q=1808%20Brothers%20Blvd%20Suite%20H%2C%20College%20Station%2C%20TX%2077845&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+          <p class="map-caption"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=1808+Brothers+Blvd+Suite+H%2C+College+Station%2C+TX+77845">Get directions</a> · 1808 Brothers Blvd. Suite H, College Station, TX 77845</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <img class="footer-logo" src="assets/logo-wordmark.png" alt="">
+    <div>
+      <p class="fine">1541 Pastries and Coffee · Est. 2011</p>
+      <p class="fine">1808 Brothers Blvd. Suite H, College Station, TX 77845 · <a href="tel:+19797031878">979-703-1878</a></p>
+      <div class="socials">
+        <a href="https://www.facebook.com/1541coffee">Facebook</a>
+        <a href="https://www.x.com/1541coffee">X</a>
+        <a href="https://youtu.be/y6Dj7LYqHSw">YouTube</a>
+      </div>
+    </div>
+    <p class="fine">Mockup — content pending owner review</p>
+  </div>
+</footer>
+</body>
+</html>
